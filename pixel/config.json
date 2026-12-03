@@ -1,0 +1,43 @@
+{
+  "login": "0xErnest",
+  "sign": "ERNEST",
+  "window": {
+    "mode": "tour",
+    "pinned": "Singapore"
+  },
+  "projects": {
+    "repos": [],
+    "max": 4
+  },
+  "shelf": {
+    "books": 8,
+    "skip": []
+  },
+  "cities": [
+    { "name": "Singapore", "lat": 1.35, "lon": 103.82 },
+    { "name": "Bali", "lat": -8.65, "lon": 115.22 },
+    { "name": "Hong Kong", "lat": 22.32, "lon": 114.17 },
+    { "name": "Shanghai", "lat": 31.23, "lon": 121.47 },
+    { "name": "Seoul", "lat": 37.57, "lon": 126.98 },
+    { "name": "Tokyo", "lat": 35.68, "lon": 139.69 },
+    { "name": "Sydney", "lat": -33.87, "lon": 151.21 },
+    { "name": "Auckland", "lat": -36.85, "lon": 174.76 },
+    { "name": "Honolulu", "lat": 21.31, "lon": -157.86 },
+    { "name": "San Francisco", "label": "SF", "lat": 37.77, "lon": -122.42 },
+    { "name": "Vancouver", "lat": 49.28, "lon": -123.12 },
+    { "name": "Mexico City", "label": "CDMX", "lat": 19.43, "lon": -99.13 },
+    { "name": "New York", "lat": 40.71, "lon": -74.01 },
+    { "name": "Buenos Aires", "lat": -34.6, "lon": -58.38 },
+    { "name": "Rio", "lat": -22.91, "lon": -43.17 },
+    { "name": "Reykjavik", "lat": 64.15, "lon": -21.94 },
+    { "name": "Lisbon", "lat": 38.72, "lon": -9.14 },
+    { "name": "London", "lat": 51.51, "lon": -0.13 },
+    { "name": "Paris", "lat": 48.86, "lon": 2.35 },
+    { "name": "Berlin", "lat": 52.52, "lon": 13.4 },
+    { "name": "Cape Town", "lat": -33.92, "lon": 18.42 },
+    { "name": "Istanbul", "lat": 41.01, "lon": 28.98 },
+    { "name": "Dubai", "lat": 25.2, "lon": 55.27 },
+    { "name": "Chiang Mai", "lat": 18.79, "lon": 98.98 },
+    { "name": "Bangkok", "lat": 13.76, "lon": 100.5 }
+  ]
+}

@@ -1,5 +1,9 @@
-# Only README.md is published to the public profile repo.
-# Local-only files (CLAUDE.md, drafts, scratch, etc.) stay out of git.
+# Only the profile README and what draws it are published.
+# Local-only files (CLAUDE.md, drafts, scratch, dist, etc.) stay out of git.
 *
 !README.md
 !.gitignore
+!.github/
+!.github/**
+!pixel/
+!pixel/**
