@@ -18,9 +18,13 @@ const github = await fetchGitHub(login, token, now);
 const cities = pickCity(config, now);
 const weather = await fetchWeather(cities.today, now);
 const streak = streaks(github.calendar);
-const today = github.calendar.at(-1);
 const latestCommit = github.recentCommits[0];
-const shippedToday = (today?.count ?? 0) > 0 || (latestCommit && now - new Date(latestCommit.date) < 12 * 3600000);
+const shippedLately = github.calendar.slice(-2).some((day) => day.count > 0) || (latestCommit && now - new Date(latestCommit.date) < 24 * 3600000);
+
+const zone = config.timezone ?? { name: "UTC", label: "UTC" };
+const clockParts = new Intl.DateTimeFormat("en-GB", { timeZone: zone.name, month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+const clockPart = (type) => clockParts.find((entry) => entry.type === type).value;
+const updatedLabel = `${clockPart("month")}-${clockPart("day")} ${clockPart("hour")}:${clockPart("minute")} ${zone.label}`;
 
 const skipped = new Set(config.shelf?.skip ?? []);
 const languages = github.languages.filter((language) => !skipped.has(language.name)).slice(0, config.shelf?.books ?? 8);
@@ -41,9 +45,9 @@ const files = {
     commits: github.recentCommits,
     languages,
     streak: streak.current,
-    shippedToday: Boolean(shippedToday),
+    shippedLately: Boolean(shippedLately),
     signText: config.sign ?? github.name.split(" ")[0],
-    updatedAt: now,
+    updatedLabel,
   }),
   "about.svg": renderAbout({ github, focus }),
   "stats.svg": renderStats({ github, streak }),
@@ -69,6 +73,6 @@ const updated = readme.replace(/<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END
 if (updated !== readme) fs.writeFileSync(readmePath, updated);
 
 console.log(`city=${cities.today.name} weather=${weather.kind} ${weather.temperature}°C day=${weather.isDay} local=${weather.hour}:${String(weather.minute).padStart(2, "0")}`);
-console.log(`streak=${streak.current}/${streak.best} shippedToday=${Boolean(shippedToday)} commits=${github.commits} prs=${github.pullRequests} stars=${github.stars}`);
+console.log(`streak=${streak.current}/${streak.best} shippedLately=${Boolean(shippedLately)} updated=${updatedLabel} commits=${github.commits} prs=${github.pullRequests} stars=${github.stars}`);
 console.log(`projects=${projects.map((repo) => repo.name).join(", ")} languages=${languages.map((language) => language.name).join(", ")}`);
 console.log(`wrote ${Object.keys(files).length} files to ${path.relative(root, out)}`);

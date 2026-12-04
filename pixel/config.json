@@ -1,8 +1,9 @@
 {
   "login": "0xErnest",
   "sign": "ERNEST",
+  "timezone": { "name": "Asia/Singapore", "label": "SGT" },
   "window": {
-    "mode": "tour",
+    "mode": "pinned",
     "pinned": "Singapore"
   },
   "projects": {

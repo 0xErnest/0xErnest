@@ -391,16 +391,16 @@ function sign(name) {
 }
 
 export function renderRoom(model) {
-  const { cities, weather, commits, languages, streak, shippedToday, signText, updatedAt } = model;
+  const { cities, weather, commits, languages, streak, shippedLately, signText, updatedLabel } = model;
   const night = !weather.isDay;
   const nameSign = sign(signText);
   const screen = monitorContent(commits);
-  const pet = cat(shippedToday);
-  const stamp = `UPDATED ${updatedAt.toISOString().slice(5, 16).replace("T", " ")} UTC`;
+  const pet = cat(shippedLately);
+  const stamp = `UPDATED ${updatedLabel}`;
   const stripes = Array.from({ length: 20 }, (_, index) => rect(index * 16, 0, 8, 112, "#1d2133")).join("");
   const planks = Array.from({ length: 5 }, (_, index) => rect(0, 115 + index * 7, WIDTH, 1, "#2a1c12")).join("") +
     Array.from({ length: 14 }, (_, index) => rect(12 + index * 24 + (index % 2) * 9, 116 + (index % 5) * 7, 1, 6, "#2a1c12")).join("");
-  const label = `Pixel-art studio. The window shows ${weather.kind} ${night ? "night" : "day"} weather in ${cities.today.name}${weather.temperature === null ? "" : ` at ${weather.temperature}°C`}; the monitor scrolls recent commits; the shelf holds one book per language; the plant reflects a ${streak}-day streak; the cat is ${shippedToday ? "awake" : "asleep"}.`;
+  const label = `Pixel-art studio. The window shows ${weather.kind} ${night ? "night" : "day"} weather in ${cities.today.name}${weather.temperature === null ? "" : ` at ${weather.temperature}°C`}; the monitor scrolls recent commits; the shelf holds one book per language; the plant reflects a ${streak}-day streak; the cat is ${shippedLately ? "awake" : "asleep"}.`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 ${WIDTH} ${HEIGHT}" role="img" aria-label="${escapeXml(label)}" shape-rendering="crispEdges">
   <defs>

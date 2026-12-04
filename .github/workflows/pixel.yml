@@ -2,7 +2,7 @@ name: pixel
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "0 2 * * *" # 10:00 Singapore time
   workflow_dispatch:
   push:
     branches: [main]
@@ -32,7 +32,7 @@ jobs:
           node-version: 22
       - run: node pixel/build.mjs
 
-      # The drawings change hourly, so they live on a force-pushed orphan branch and main stays quiet.
+      # The drawings are rewritten on every run, so they live on a force-pushed orphan branch and main stays quiet.
       - name: Publish drawings to the output branch
         working-directory: dist
         run: |

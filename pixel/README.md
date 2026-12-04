@@ -1,7 +1,7 @@
 # pixel
 
 Draws the profile README: an animated pixel-art studio plus the About, Stats, Projects and Activity cards.
-Zero dependencies. `.github/workflows/pixel.yml` runs it every hour and force-pushes the SVGs to the `output` branch.
+Zero dependencies. `.github/workflows/pixel.yml` runs it every day at 10:00 Singapore time and force-pushes the SVGs to the `output` branch.
 
 | In the room | Driven by |
 | --- | --- |
@@ -12,13 +12,14 @@ Zero dependencies. `.github/workflows/pixel.yml` runs it every hour and force-pu
 | Monitor | Latest commits on the default branch of public repositories |
 | Shelf | One book per language, taller for more bytes |
 | Plant | Current contribution streak: sprout at 0, flowers from 14 days |
-| Cat | Awake if there was a contribution today or a public commit in the last 12 hours |
+| Cat | Awake if there was a contribution today or yesterday, or a public commit in the last 24 hours |
 
 ## Tuning
 
 Edit `config.json`:
 
 - `sign`: the neon sign above the monitor.
+- `timezone`: the zone and label used for the `UPDATED` stamp.
 - `window.mode`: `tour` moves to the next city in `cities` every day (UTC); `pinned` stays on `window.pinned`.
 - `cities`: the itinerary, in order. `label` overrides the name on the tag when it is too long.
 - `projects.repos`: repository names to feature. Empty means pinned repositories, then most-starred. `projects.max` caps the count.

@@ -1,14 +1,14 @@
 <!--
   Everything outside the PROJECTS markers is hand-written: edit the words freely.
-  The drawings are redrawn every hour from live GitHub data by .github/workflows/pixel.yml
+  The drawings are redrawn every day at 10:00 Singapore time from live GitHub data by .github/workflows/pixel.yml
   and published to the `output` branch. Knobs live in pixel/config.json.
 -->
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/room.svg" width="100%" alt="A pixel-art studio: a window onto today's city, a monitor scrolling recent commits, a shelf of language books, a plant and a cat.">
+  <img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/room.svg" width="100%" alt="A pixel-art studio: a window onto Singapore's weather, a monitor scrolling recent commits, a shelf of language books, a plant and a cat.">
 </p>
 
-Nothing in this room is decoration. The window looks out on a different city every day, with its real weather and local time, and the map on the wall tracks the route. The monitor scrolls my latest commits, the shelf holds a book for each language I write, the plant grows with my streak, and the cat only wakes up on days I ship.
+Nothing in this room is decoration. The window shows the real weather in Singapore, the clock runs on Singapore time, and the pin on the wall map marks the spot. The monitor scrolls my latest commits, the shelf holds a book for each language I write, the plant grows with my streak, and the cat only wakes up when I have shipped in the last day.
 
 <p align="center">
   <a href="https://github.com/0xErnest?tab=repositories">GitHub</a> · <a href="https://x.com/0xErnest247">X</a>
@@ -40,7 +40,7 @@ Nothing in this room is decoration. The window looks out on a different city eve
 </p>
 
 <p align="center">
-  <sub>Travel the world. Ship everywhere. This page redraws itself every hour, so come back tomorrow for a new view. <a href="pixel/">How it works</a></sub>
+  <sub>Travel the world. Ship everywhere. This page redraws itself once a day, so come back tomorrow for a new view. <a href="pixel/">How it works</a></sub>
 </p>
 
 <details>
