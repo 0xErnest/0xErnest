@@ -35,7 +35,7 @@ function heading(text, left, top) {
 const count = (value) => value.toLocaleString("en-US");
 
 export function renderAbout({ github, focus }) {
-  const lines = [truncate(github.bio, 78), focus ? `Working on ${focus.name} right now.` : ""].filter(Boolean);
+  const lines = [truncate(github.bio, 78), focus ? `Working on ${focus.label} right now.` : ""].filter(Boolean);
   const meta = [truncate(github.location, 44), `${count(github.followers)} followers`, `${count(github.repositoryCount)} repositories`].filter(Boolean).join(" · ");
   const avatar = github.avatar
     ? `${rect(712, 36, 96, 96, INK)}${rect(715, 39, 90, 90, "#0f131b")}<image href="${github.avatar}" x="717" y="41" width="86" height="86" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>`
@@ -99,8 +99,8 @@ export function renderProject(repo) {
     ? `<circle cx="${394 - language.length * 6.7 - 10}" cy="103" r="4.5" fill="${color}"/><text class="mono" x="394" y="107" font-size="11" fill="${MUTED}" text-anchor="end">${escapeXml(language)}</text>`
     : "";
   const body = `
-  ${identicon(repo.name, color, 18, 24)}
-  <text class="mono" x="114" y="41" font-size="15" font-weight="700" fill="${INK}">${escapeXml(truncate(repo.name, 30))}</text>
+  ${identicon(repo.nameWithOwner, color, 18, 24)}
+  <text class="mono" x="114" y="41" font-size="15" font-weight="700" fill="${INK}">${escapeXml(truncate(repo.label, 30))}</text>
   ${lines.map((line, index) => `<text class="sans" x="114" y="${63 + index * 18}" font-size="12.5" fill="#9da7b3">${escapeXml(line)}</text>`).join("")}
   <path transform="translate(120 103)" d="M0-6.5 1.9-2 6.6-2 2.9 1 4.1 5.6 0 3 -4.1 5.6 -2.9 1 -6.6-2 -1.9-2Z" fill="${GREEN}"/>
   <text class="mono" x="131" y="107" font-size="12" font-weight="700" fill="${GREEN}">${count(repo.stargazerCount)}</text>
@@ -108,7 +108,7 @@ export function renderProject(repo) {
   const style = `
     .tile { animation: breathe 5s ease-in-out infinite; }
     @keyframes breathe { 50% { opacity: .72; } }`;
-  return card(412, 128, `${repo.name}: ${repo.description ?? ""}`, body, { style });
+  return card(412, 128, `${repo.label}: ${repo.description ?? ""}`, body, { style });
 }
 
 export function renderActivity({ github, streak }) {

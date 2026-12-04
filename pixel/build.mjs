@@ -30,13 +30,15 @@ const skipped = new Set(config.shelf?.skip ?? []);
 const languages = github.languages.filter((language) => !skipped.has(language.name)).slice(0, config.shelf?.books ?? 8);
 
 const maxProjects = config.projects?.max ?? 4;
-const named = (config.projects?.repos ?? []).map((name) => github.repos.find((repo) => repo.name === name)).filter(Boolean);
+const known = [...github.recentRepos, ...github.repos];
+const named = (config.projects?.repos ?? []).map((name) => known.find((repo) => repo.name === name || repo.nameWithOwner === name)).filter(Boolean);
 const ranked = [...github.repos].filter((repo) => repo.name.toLowerCase() !== login.toLowerCase()).sort((first, second) => second.stargazerCount - first.stargazerCount);
-let projects = named.length ? named : github.pinned.length ? github.pinned : ranked;
+const current = [...github.recentRepos, ...ranked].filter((repo, index, all) => all.findIndex((other) => other.nameWithOwner === repo.nameWithOwner) === index);
+let projects = named.length ? named : github.pinned.length ? github.pinned : current;
 projects = projects.slice(0, maxProjects);
 if (projects.length > 1 && projects.length % 2) projects = projects.slice(0, projects.length - 1);
 
-const focus = github.repos.find((repo) => repo.name.toLowerCase() !== login.toLowerCase());
+const focus = github.recentRepos[0] ?? ranked[0];
 
 const files = {
   "room.svg": renderRoom({
@@ -65,7 +67,7 @@ for (const [name, content] of Object.entries(files)) fs.writeFileSync(path.join(
 const readmePath = path.join(root, "README.md");
 const base = `https://raw.githubusercontent.com/${login}/${login}/output`;
 const cards = projects
-  .map((repo, index) => `<a href="${repo.url}"><img src="${base}/project-${index + 1}.svg" width="49.3%" alt="${repo.name}"></a>`)
+  .map((repo, index) => `<a href="${repo.url}"><img src="${base}/project-${index + 1}.svg" width="49.3%" alt="${repo.label}"></a>`)
   .join("\n");
 const block = `<!-- PROJECTS:START -->\n<p align="center">\n${cards}\n</p>\n<!-- PROJECTS:END -->`;
 const readme = fs.readFileSync(readmePath, "utf8");
@@ -74,5 +76,5 @@ if (updated !== readme) fs.writeFileSync(readmePath, updated);
 
 console.log(`city=${cities.today.name} weather=${weather.kind} ${weather.temperature}°C day=${weather.isDay} local=${weather.hour}:${String(weather.minute).padStart(2, "0")}`);
 console.log(`streak=${streak.current}/${streak.best} shippedLately=${Boolean(shippedLately)} updated=${updatedLabel} commits=${github.commits} prs=${github.pullRequests} stars=${github.stars}`);
-console.log(`projects=${projects.map((repo) => repo.name).join(", ")} languages=${languages.map((language) => language.name).join(", ")}`);
+console.log(`projects=${projects.map((repo) => repo.label).join(", ")} focus=${focus?.label} languages=${languages.map((language) => language.name).join(", ")}`);
 console.log(`wrote ${Object.keys(files).length} files to ${path.relative(root, out)}`);

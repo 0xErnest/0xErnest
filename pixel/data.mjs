@@ -1,6 +1,7 @@
 const DAY = 86400000;
 
-const REPO_FIELDS = "name description url stargazerCount isPrivate pushedAt primaryLanguage{name color}";
+const REPO_FIELDS = "name nameWithOwner owner{login} description url stargazerCount isPrivate pushedAt primaryLanguage{name color}";
+const MY_COMMITS = "defaultBranchRef{target{... on Commit{history(first:8,author:{id:$id}){nodes{messageHeadline committedDate}}}}}";
 const CALENDAR = "totalCommitContributions contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel}}}";
 const LEVELS = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
@@ -16,7 +17,7 @@ async function graphql(query, variables, token) {
 }
 
 export async function fetchGitHub(login, token, now = new Date()) {
-  const { user: basics } = await graphql("query($login:String!){user(login:$login){createdAt}}", { login }, token);
+  const { user: basics } = await graphql("query($login:String!){user(login:$login){id createdAt}}", { login }, token);
   const firstYear = new Date(basics.createdAt).getUTCFullYear();
   const thisYear = now.getUTCFullYear();
   const years = [];
@@ -24,7 +25,7 @@ export async function fetchGitHub(login, token, now = new Date()) {
     const to = year === thisYear ? now.toISOString() : `${year}-12-31T23:59:59Z`;
     years.push(`y${year}: contributionsCollection(from:"${year}-01-01T00:00:00Z", to:"${to}"){${CALENDAR}}`);
   }
-  const query = `query($login:String!){user(login:$login){
+  const query = `query($login:String!,$id:ID!){user(login:$login){
     login name bio location url twitterUsername avatarUrl(size:16)
     followers{totalCount}
     pullRequests{totalCount}
@@ -32,10 +33,12 @@ export async function fetchGitHub(login, token, now = new Date()) {
     owned: repositories(first:100,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,orderBy:{field:PUSHED_AT,direction:DESC}){
       totalCount nodes{${REPO_FIELDS} languages(first:8,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}
     active: repositories(first:10,privacy:PUBLIC,ownerAffiliations:OWNER,isFork:false,orderBy:{field:PUSHED_AT,direction:DESC}){
-      nodes{name defaultBranchRef{target{... on Commit{history(first:6){nodes{messageHeadline committedDate author{user{login}}}}}}}}}
+      nodes{${REPO_FIELDS} ${MY_COMMITS}}}
+    contributed: repositoriesContributedTo(first:20,privacy:PUBLIC,includeUserRepositories:false,contributionTypes:[COMMIT,PULL_REQUEST]){
+      nodes{${REPO_FIELDS} ${MY_COMMITS}}}
     ${years.join("\n")}
   }}`;
-  const { user } = await graphql(query, { login }, token);
+  const { user } = await graphql(query, { login, id: basics.id }, token);
 
   const days = new Map();
   let commits = 0;
@@ -50,7 +53,9 @@ export async function fetchGitHub(login, token, now = new Date()) {
   }
   const calendar = [...days.values()].sort((first, second) => first.date.localeCompare(second.date));
 
-  const repos = user.owned.nodes.filter((repo) => !repo.isPrivate);
+  const mine = (owner) => owner.toLowerCase() === login.toLowerCase();
+  const labelled = (repo) => ({ ...repo, label: mine(repo.owner.login) ? repo.name : repo.nameWithOwner });
+  const repos = user.owned.nodes.filter((repo) => !repo.isPrivate).map(labelled);
   const languageSizes = new Map();
   for (const repo of repos) {
     for (const edge of repo.languages.edges) {
@@ -62,14 +67,20 @@ export async function fetchGitHub(login, token, now = new Date()) {
   const languages = [...languageSizes.values()].sort((first, second) => second.size - first.size);
 
   const recentCommits = [];
-  for (const repo of user.active.nodes) {
-    if (repo.name.toLowerCase() === login.toLowerCase()) continue;
-    for (const commit of repo.defaultBranchRef?.target?.history?.nodes ?? []) {
-      if (commit.author?.user?.login?.toLowerCase() !== login.toLowerCase()) continue;
-      recentCommits.push({ repo: repo.name, message: commit.messageHeadline, date: commit.committedDate });
+  const worked = new Map();
+  for (const node of [...user.active.nodes, ...user.contributed.nodes]) {
+    if (!node || node.isPrivate || (mine(node.owner.login) && mine(node.name))) continue;
+    const seen = new Set();
+    for (const commit of node.defaultBranchRef?.target?.history?.nodes ?? []) {
+      if (/^Merge (pull request|branch|remote-tracking branch) /.test(commit.messageHeadline) || seen.has(commit.messageHeadline)) continue;
+      seen.add(commit.messageHeadline);
+      recentCommits.push({ repo: node.name, message: commit.messageHeadline, date: commit.committedDate });
+      const latest = worked.get(node.nameWithOwner)?.date ?? "";
+      if (commit.committedDate > latest) worked.set(node.nameWithOwner, { repo: labelled(node), date: commit.committedDate });
     }
   }
   recentCommits.sort((first, second) => second.date.localeCompare(first.date));
+  const recentRepos = [...worked.values()].sort((first, second) => second.date.localeCompare(first.date)).map((entry) => entry.repo);
 
   let avatar = null;
   try {
@@ -98,7 +109,8 @@ export async function fetchGitHub(login, token, now = new Date()) {
     contributionsThisYear: user[`y${thisYear}`].contributionCalendar.totalContributions,
     calendar,
     repos,
-    pinned: user.pinnedItems.nodes.filter((repo) => repo && !repo.isPrivate),
+    pinned: user.pinnedItems.nodes.filter((repo) => repo && !repo.isPrivate).map(labelled),
+    recentRepos,
     languages,
     recentCommits,
   };

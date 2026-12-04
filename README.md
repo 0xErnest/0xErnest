@@ -26,10 +26,8 @@
 
 <!-- PROJECTS:START -->
 <p align="center">
-<a href="https://github.com/0xErnest/catclaw"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-1.svg" width="49.3%" alt="catclaw"></a>
-<a href="https://github.com/0xErnest/ClawSetup"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-2.svg" width="49.3%" alt="ClawSetup"></a>
-<a href="https://github.com/0xErnest/chatgpt-session-tool"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-3.svg" width="49.3%" alt="chatgpt-session-tool"></a>
-<a href="https://github.com/0xErnest/cleancut"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-4.svg" width="49.3%" alt="cleancut"></a>
+<a href="https://github.com/0xErnest/chatgpt-session-tool"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-1.svg" width="49.3%" alt="chatgpt-session-tool"></a>
+<a href="https://github.com/0xErnest/claude-session-key"><img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/project-2.svg" width="49.3%" alt="claude-session-key"></a>
 </p>
 <!-- PROJECTS:END -->
 
