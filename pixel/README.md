@@ -5,7 +5,7 @@ Zero dependencies. `.github/workflows/pixel.yml` runs it every day at 10:00 Sing
 
 | In the room | Driven by |
 | --- | --- |
-| Window, sky, skyline, temperature tag | Today's city: live weather, sunrise/sunset and local time from Open-Meteo |
+| Window, sky, skyline, temperature tag | Today's city: live weather, sunrise/sunset and local time from Open-Meteo, with MET Norway as a fallback |
 | Wall map, flight path, `NEXT:` label | Yesterday's, today's and tomorrow's city in `cities` |
 | Clock | Local time in today's city when the drawing was made |
 | Lamp | On when it is night in today's city |
@@ -21,7 +21,7 @@ Edit `config.json`:
 - `sign`: the neon sign above the monitor.
 - `timezone`: the zone and label used for the `UPDATED` stamp.
 - `window.mode`: `tour` moves to the next city in `cities` every day (UTC); `pinned` stays on `window.pinned`.
-- `cities`: the itinerary, in order. `label` overrides the name on the tag when it is too long.
+- `cities`: the itinerary, in order. `label` overrides the name on the tag when it is too long. `timezone` keeps the clock right if the weather service is down.
 - `projects.repos`: repository names to feature. Empty means pinned repositories, then most-starred. `projects.max` caps the count.
 - `shelf.books` and `shelf.skip`: how many languages to shelve and which to leave out.
 

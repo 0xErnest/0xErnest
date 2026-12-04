@@ -145,26 +145,68 @@ const WEATHER_KINDS = [
   [[95, 96, 99], "storm"],
 ];
 
+const SYMBOL_KINDS = [
+  ["thunder", "storm"],
+  ["snow", "snow"],
+  ["sleet", "snow"],
+  ["rain", "rain"],
+  ["fog", "fog"],
+  ["partlycloudy", "partly"],
+  ["fair", "partly"],
+  ["cloudy", "cloudy"],
+  ["clearsky", "clear"],
+];
+
+const minutesOfDay = (stamp) => Number(stamp.slice(11, 13)) * 60 + Number(stamp.slice(14, 16));
+
+function zoneOffset(zone, now) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: zone, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" }).formatToParts(now);
+  const value = (type) => Number(parts.find((part) => part.type === type).value);
+  const wall = Date.UTC(value("year"), value("month") - 1, value("day"), value("hour"), value("minute"), value("second"));
+  return Math.round((wall - now.getTime()) / 1000);
+}
+
+async function getJson(url) {
+  const response = await fetch(url, { headers: { "User-Agent": "profile-pixel-room" }, signal: AbortSignal.timeout(15000) });
+  if (!response.ok) throw new Error(`${new URL(url).hostname} ${response.status}`);
+  return response.json();
+}
+
+async function openMeteo(city) {
+  const json = await getJson(`https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&forecast_days=1&timezone=auto`);
+  const code = json.current.weather_code;
+  return {
+    kind: WEATHER_KINDS.find(([codes]) => codes.includes(code))?.[1] ?? "cloudy",
+    temperature: Math.round(json.current.temperature_2m),
+    isDay: json.current.is_day === 1,
+    offset: json.utc_offset_seconds,
+    sunrise: minutesOfDay(json.daily.sunrise[0]),
+    sunset: minutesOfDay(json.daily.sunset[0]),
+  };
+}
+
+async function metNorway(city) {
+  const json = await getJson(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${city.lat}&lon=${city.lon}`);
+  const { data } = json.properties.timeseries[0];
+  const symbol = data.next_1_hours?.summary?.symbol_code ?? data.next_6_hours?.summary?.symbol_code ?? "cloudy";
+  return {
+    kind: SYMBOL_KINDS.find(([fragment]) => symbol.includes(fragment))?.[1] ?? "cloudy",
+    temperature: Math.round(data.instant.details.air_temperature),
+  };
+}
+
 export async function fetchWeather(city, now = new Date()) {
-  const fallbackOffset = Math.round(city.lon / 15) * 3600;
-  let weather = { kind: "clear", temperature: null, isDay: null, offset: fallbackOffset, sunrise: 360, sunset: 1080 };
-  const minutesOfDay = (stamp) => Number(stamp.slice(11, 13)) * 60 + Number(stamp.slice(14, 16));
-  try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,weather_code,is_day&daily=sunrise,sunset&forecast_days=1&timezone=auto`;
-    const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-    if (!response.ok) throw new Error(`weather ${response.status}`);
-    const json = await response.json();
-    const code = json.current.weather_code;
-    weather = {
-      kind: WEATHER_KINDS.find(([codes]) => codes.includes(code))?.[1] ?? "cloudy",
-      temperature: Math.round(json.current.temperature_2m),
-      isDay: json.current.is_day === 1,
-      offset: json.utc_offset_seconds,
-      sunrise: minutesOfDay(json.daily.sunrise[0]),
-      sunset: minutesOfDay(json.daily.sunset[0]),
-    };
-  } catch (error) {
-    console.warn(`weather unavailable for ${city.name}: ${error.message}`);
+  const offset = city.timezone ? zoneOffset(city.timezone, now) : Math.round(city.lon / 15) * 3600;
+  let weather = { kind: "clear", temperature: null, isDay: null, offset, sunrise: 360, sunset: 1080 };
+  const attempts = [openMeteo, openMeteo, openMeteo, metNorway];
+  for (const [index, source] of attempts.entries()) {
+    try {
+      weather = { ...weather, ...(await source(city)) };
+      break;
+    } catch (error) {
+      console.warn(`weather attempt ${index + 1} failed for ${city.name}: ${error.message}`);
+      if (attempts[index + 1] === source) await new Promise((resolve) => setTimeout(resolve, 3000 * (index + 1)));
+    }
   }
   const local = new Date(now.getTime() + weather.offset * 1000);
   const hour = local.getUTCHours();

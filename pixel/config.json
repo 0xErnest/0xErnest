@@ -15,7 +15,7 @@
     "skip": []
   },
   "cities": [
-    { "name": "Singapore", "lat": 1.35, "lon": 103.82 },
+    { "name": "Singapore", "timezone": "Asia/Singapore", "lat": 1.35, "lon": 103.82 },
     { "name": "Bali", "lat": -8.65, "lon": 115.22 },
     { "name": "Hong Kong", "lat": 22.32, "lon": 114.17 },
     { "name": "Shanghai", "lat": 31.23, "lon": 121.47 },
