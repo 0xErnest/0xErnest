@@ -8,8 +8,6 @@
   <img src="https://raw.githubusercontent.com/0xErnest/0xErnest/output/room.svg" width="100%" alt="A pixel-art studio: a window onto Singapore's weather, a monitor scrolling recent commits, a shelf of language books, a plant and a cat.">
 </p>
 
-Nothing in this room is decoration. The window shows the real weather in Singapore, the clock runs on Singapore time, and the pin on the wall map marks the spot. The monitor scrolls my latest commits, the shelf holds a book for each language I write, the plant grows with my streak, and the cat only wakes up when I have shipped in the last day.
-
 <p align="center">
   <a href="https://github.com/0xErnest?tab=repositories">GitHub</a> · <a href="https://x.com/0xErnest247">X</a>
 </p>
