@@ -34,8 +34,8 @@ function heading(text, left, top) {
 
 const count = (value) => value.toLocaleString("en-US");
 
-export function renderAbout({ github, focus }) {
-  const lines = [truncate(github.bio, 78), focus ? `Working on ${focus.label} right now.` : ""].filter(Boolean);
+export function renderAbout({ github }) {
+  const lines = wrap(github.bio, 78, 2);
   const meta = [truncate(github.location, 44), `${count(github.followers)} followers`, `${count(github.repositoryCount)} repositories`].filter(Boolean).join(" · ");
   const avatar = github.avatar
     ? `${rect(712, 36, 96, 96, INK)}${rect(715, 39, 90, 90, "#0f131b")}<image href="${github.avatar}" x="717" y="41" width="86" height="86" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>`
@@ -46,7 +46,7 @@ export function renderAbout({ github, focus }) {
   ${lines.map((line, index) => `<text class="sans" x="28" y="${108 + index * 21}" font-size="15" fill="#c9d1d9">${escapeXml(line)}</text>`).join("")}
   <text class="mono" x="28" y="${114 + lines.length * 21}" font-size="12" fill="${MUTED}">${escapeXml(meta)}</text>
   ${avatar}`;
-  return card(840, 176, `About ${github.name}: ${github.bio}`, body);
+  return card(840, 139 + lines.length * 21, `About ${github.name}: ${github.bio}`, body);
 }
 
 export function renderStats({ github, streak }) {

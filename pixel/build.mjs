@@ -38,8 +38,6 @@ let projects = named.length ? named : github.pinned.length ? github.pinned : cur
 projects = projects.slice(0, maxProjects);
 if (projects.length > 1 && projects.length % 2) projects = projects.slice(0, projects.length - 1);
 
-const focus = github.recentRepos[0] ?? ranked[0];
-
 const files = {
   "room.svg": renderRoom({
     cities,
@@ -51,7 +49,7 @@ const files = {
     signText: config.sign ?? github.name.split(" ")[0],
     updatedLabel,
   }),
-  "about.svg": renderAbout({ github, focus }),
+  "about.svg": renderAbout({ github }),
   "stats.svg": renderStats({ github, streak }),
   "projects.svg": renderHeader("PROJECTS"),
   "activity.svg": renderActivity({ github, streak }),
@@ -76,5 +74,5 @@ if (updated !== readme) fs.writeFileSync(readmePath, updated);
 
 console.log(`city=${cities.today.name} weather=${weather.kind} ${weather.temperature}°C day=${weather.isDay} local=${weather.hour}:${String(weather.minute).padStart(2, "0")}`);
 console.log(`streak=${streak.current}/${streak.best} shippedLately=${Boolean(shippedLately)} updated=${updatedLabel} commits=${github.commits} prs=${github.pullRequests} stars=${github.stars}`);
-console.log(`projects=${projects.map((repo) => repo.label).join(", ")} focus=${focus?.label} languages=${languages.map((language) => language.name).join(", ")}`);
+console.log(`projects=${projects.map((repo) => repo.label).join(", ")} languages=${languages.map((language) => language.name).join(", ")}`);
 console.log(`wrote ${Object.keys(files).length} files to ${path.relative(root, out)}`);
