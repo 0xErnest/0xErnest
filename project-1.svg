@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="128" viewBox="0 0 412 128" role="img" aria-label="chatgpt-session-tool: 本地零依赖工具：粘贴一次 ChatGPT Session JSON，转登录态 Cookie、查询订阅、一键打开官方管理页取消自动续费">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .blink { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    .tile { animation: breathe 5s ease-in-out infinite; }
+    @keyframes breathe { 50% { opacity: .72; } }
+  </style>
+  <rect x=".5" y=".5" width="411" height="127" rx="12" fill="#0f131b" stroke="#222a36"/>
+  
+  <rect x="18" y="24" width="80" height="80" rx="8" fill="#f1e05a" opacity=".16"/><g shape-rendering="crispEdges" class="tile"><rect x="40" y="34" width="12" height="12" fill="#f1e05a"/><rect x="64" y="34" width="12" height="12" fill="#f1e05a"/><rect x="52" y="34" width="12" height="12" fill="#f1e05a"/><rect x="40" y="46" width="12" height="12" fill="#f1e05a"/><rect x="64" y="46" width="12" height="12" fill="#f1e05a"/><rect x="28" y="58" width="12" height="12" fill="#f1e05a"/><rect x="76" y="58" width="12" height="12" fill="#f1e05a"/><rect x="40" y="58" width="12" height="12" fill="#f1e05a"/><rect x="64" y="58" width="12" height="12" fill="#f1e05a"/><rect x="52" y="58" width="12" height="12" fill="#f1e05a"/><rect x="28" y="70" width="12" height="12" fill="#f1e05a"/><rect x="76" y="70" width="12" height="12" fill="#f1e05a"/><rect x="28" y="82" width="12" height="12" fill="#f1e05a"/><rect x="76" y="82" width="12" height="12" fill="#f1e05a"/><rect x="52" y="82" width="12" height="12" fill="#f1e05a"/></g>
+  <text class="mono" x="114" y="41" font-size="15" font-weight="700" fill="#f0f6fc">chatgpt-session-tool</text>
+  <text class="sans" x="114" y="63" font-size="12.5" fill="#9da7b3">本地零依赖工具：粘贴一次 ChatGPT Session</text><text class="sans" x="114" y="81" font-size="12.5" fill="#9da7b3">JSON，转登录态 Cookie、查询订阅、一键打…</text>
+  <path transform="translate(120 103)" d="M0-6.5 1.9-2 6.6-2 2.9 1 4.1 5.6 0 3 -4.1 5.6 -2.9 1 -6.6-2 -1.9-2Z" fill="#3fb950"/>
+  <text class="mono" x="131" y="107" font-size="12" font-weight="700" fill="#3fb950">2</text>
+  <circle cx="317" cy="103" r="4.5" fill="#f1e05a"/><text class="mono" x="394" y="107" font-size="11" fill="#7d8590" text-anchor="end">JavaScript</text>
+</svg>
