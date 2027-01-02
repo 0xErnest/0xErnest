@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="160" viewBox="0 0 840 160" role="img" aria-label="About Ernest: Think Clearly. Stay Rational. Move Fast.">
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace; }
+    .blink { animation: blink 1.1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <rect x=".5" y=".5" width="839" height="159" rx="12" fill="#0f131b" stroke="#222a36"/>
+  
+  <g shape-rendering="crispEdges"><path d="M28 26h2v2h-2zM30 28h2v2h-2zM32 30h2v2h-2zM34 32h2v2h-2zM32 34h2v2h-2zM30 36h2v2h-2zM28 38h2v2h-2zM50 26h6v2h-6zM48 28h2v2h-2zM56 28h2v2h-2zM48 30h2v2h-2zM56 30h2v2h-2zM48 32h10v2h-10zM48 34h2v2h-2zM56 34h2v2h-2zM48 36h2v2h-2zM56 36h2v2h-2zM48 38h2v2h-2zM56 38h2v2h-2zM60 26h8v2h-8zM60 28h2v2h-2zM68 28h2v2h-2zM60 30h2v2h-2zM68 30h2v2h-2zM60 32h8v2h-8zM60 34h2v2h-2zM68 34h2v2h-2zM60 36h2v2h-2zM68 36h2v2h-2zM60 38h8v2h-8zM74 26h6v2h-6zM72 28h2v2h-2zM80 28h2v2h-2zM72 30h2v2h-2zM80 30h2v2h-2zM72 32h2v2h-2zM80 32h2v2h-2zM72 34h2v2h-2zM80 34h2v2h-2zM72 36h2v2h-2zM80 36h2v2h-2zM74 38h6v2h-6zM84 26h2v2h-2zM92 26h2v2h-2zM84 28h2v2h-2zM92 28h2v2h-2zM84 30h2v2h-2zM92 30h2v2h-2zM84 32h2v2h-2zM92 32h2v2h-2zM84 34h2v2h-2zM92 34h2v2h-2zM84 36h2v2h-2zM92 36h2v2h-2zM86 38h6v2h-6zM96 26h10v2h-10zM100 28h2v2h-2zM100 30h2v2h-2zM100 32h2v2h-2zM100 34h2v2h-2zM100 36h2v2h-2zM100 38h2v2h-2z" fill="#3fb950"/><rect x="112" y="26" width="8" height="14" fill="#3fb950" class="blink"/></g>
+  <text class="sans" x="28" y="82" font-size="28" font-weight="700" fill="#f0f6fc">Ernest</text>
+  <text class="sans" x="28" y="108" font-size="15" fill="#c9d1d9">Think Clearly. Stay Rational. Move Fast.</text>
+  <text class="mono" x="28" y="135" font-size="12" fill="#7d8590">Travel the world. Ship everywhere. 🌍 · 28 followers · 35 repositories</text>
+  <rect x="712" y="36" width="96" height="96" fill="#f0f6fc"/><rect x="715" y="39" width="90" height="90" fill="#0f131b"/><image href="data:image/jpeg;base64,/9j/2wCEAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBCQkJDAsMGA0NGDIhHCEyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMv/AABEIABAAEAMBIgACEQEDEQH/xAGiAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgsQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+gEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoLEQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/AOHYWK22kSwXE0Wo3cQTfGcBVUejADk8dexrsbe8gW+eMXtxPFNAWNtsBMTZK+YrY47j061RtfDOm6t4a0yW2FylzaRckJjcwOT1GD7Yz19qsweCXSWW9W/uPtM8RPzZ8objnqQPrXK6j1udMYpxTXU//9k=" x="717" y="41" width="86" height="86" preserveAspectRatio="none" style="image-rendering:crisp-edges;image-rendering:pixelated"/>
+</svg>
